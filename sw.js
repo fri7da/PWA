@@ -20,3 +20,5 @@ self.addEventListener('fetch', event => {
     console.log('SW: 3. Interceptando petición hacia ->', event.request.url);
     // Por ahora, dejamos que la petición continúe su viaje normal a internet.
 });
+
+// Actualización para evidencia de instalación y activación
