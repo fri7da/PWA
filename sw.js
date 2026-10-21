@@ -1,9 +1,7 @@
-// sw.js - Service Worker con Cache API
 
-// 1. Definimos el nombre y la versión de la caché estática
-const CACHE_NAME = 'devconnect-shell-v1';
+// sw.js - DevConnect con estrategia Cache First
+const CACHE_NAME = 'devconnect-shell-v3';
 
-// 2. Listamos todos los recursos estáticos esenciales que forman el App Shell
 const STATIC_ASSETS = [
     '/',
     '/index.html',
@@ -14,37 +12,67 @@ const STATIC_ASSETS = [
     '/images/gato512.jpg'
 ];
 
-// FASE DE INSTALACIÓN: Guardando recursos estáticos
+// FASE 1: Instalación y precaché
 self.addEventListener('install', event => {
-    console.log('SW: Guardando recursos estáticos en la caché...');
-    
-    // Esperamos a que la promesa de guardado se complete antes de finalizar la instalación
+    console.log('SW: Instalando y guardando archivos...');
+
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => {
-                console.log('SW: Caché abierta con éxito:', CACHE_NAME);
-                // Agregamos todos los archivos estáticos a la memoria caché
-                return cache.addAll(STATIC_ASSETS);
-            })
+            .then(cache => cache.addAll(STATIC_ASSETS))
             .then(() => {
-                console.log('SW: Todos los archivos del App Shell fueron almacenados.');
-                // Forzamos al nuevo Service Worker a activarse de inmediato
+                console.log('SW: Archivos guardados correctamente.');
                 return self.skipWaiting();
-            })
-            .catch(err => {
-                console.error('SW: Falló el almacenamiento en caché del App Shell:', err);
             })
     );
 });
 
-// FASE DE ACTIVACIÓN
+// FASE 2: Activación
 self.addEventListener('activate', event => {
-    console.log('SW: Activado y listo.');
-    return self.clients.claim();
+    console.log('SW: Activado.');
+
+    event.waitUntil(
+        caches.keys().then(names =>
+            Promise.all(
+                names
+                    .filter(name =>
+                        name.startsWith('devconnect-shell-') &&
+                        name !== CACHE_NAME
+                    )
+                    .map(name => caches.delete(name))
+            )
+        ).then(() => self.clients.claim())
+    );
 });
 
-// FASE FETCH (Escuchando peticiones)
+// FASE 3: Fetch - Estrategia Cache First
 self.addEventListener('fetch', event => {
-    // Por ahora solo monitoreamos en consola
-    console.log('SW pidiendo:', event.request.url);
+    if (event.request.method !== 'GET') return;
+
+    event.respondWith(
+        caches.match(event.request)
+            .then(responseInCache => {
+                if (responseInCache) {
+                    console.log(
+                        'SW: Sirviendo desde Caché ->',
+                        event.request.url
+                    );
+                    return responseInCache;
+                }
+
+                console.log(
+                    'SW: No está en caché. Buscando en Red ->',
+                    event.request.url
+                );
+
+                return fetch(event.request);
+            })
+            .catch(error => {
+                console.error(
+                    'SW: Recurso no disponible:',
+                    error
+                );
+
+                return Response.error();
+            })
+    );
 });
