@@ -1,6 +1,6 @@
 
 // sw.js - DevConnect con estrategia Cache First
-const CACHE_NAME = 'devconnect-shell-v3';
+const CACHE_NAME = 'devconnect-shell-v5';
 
 const STATIC_ASSETS = [
     '/',
@@ -8,8 +8,8 @@ const STATIC_ASSETS = [
     '/css/style.css',
     '/js/app.js',
     '/manifest.json',
-    '/images/gato192.jpg',
-    '/images/gato512.jpg'
+    '/images/naranjas.png',
+    '/images/gato192.png'
 ];
 
 // FASE 1: Instalación y precaché

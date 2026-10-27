@@ -1,3 +1,4 @@
+
 {
   "name": "DevConnect - Red Social",
   "short_name": "DevConnect",
@@ -9,12 +10,12 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "images/gato192.jpg",
+      "src": "images/gato192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "images/gato512.jpg",
+      "src": "images/naranjas.png",
       "sizes": "512x512",
       "type": "image/png"
     }
