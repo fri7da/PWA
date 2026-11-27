@@ -17,6 +17,14 @@
 
 <!-- Etiqueta especial para asegurar compatibilidad de iconos en dispositivos iOS (Apple) -->
 <link rel="apple-touch-icon" href="images/gato192.png"> 
+
+<!-- Librerías de Firebase Compat -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<!-- Configuración de Firebase -->
+<script src="js/firebase-config.js"></script>
+
 </head>
 <body class="bg-gray-100 h-screen flex flex-col font-sans">
 
@@ -40,11 +48,11 @@
 </main>
 
 
-    <!-- Botón Flotante para nueva publicación (FAB) -->
-    <button class="fixed bottom-20 right-4 bg-blue-600 text-white w-14 h-14 rounded-full shadow-lg text-2xl flex items-center justify-center hover:bg-blue-700 transition">
-        <i class="fa-solid fa-pen"></i>
-    </button>
-
+  <!-- Botón Flotante para nueva publicación (FAB) -->
+<button id="btn-nueva-publicacion"
+    class="fixed bottom-20 right-4 bg-blue-600 text-white w-14 h-14 rounded-full shadow-lg text-2xl flex items-center justify-center hover:bg-blue-700 transition">
+    <i class="fa-solid fa-pen"></i>
+</button>
     <!-- Barra de Navegación Inferior (Bottom Navigation) -->
     <nav class="bg-white border-t border-gray-200 fixed bottom-0 w-full flex justify-around p-3 text-gray-500 pb-safe">
         <a href="#" class="flex flex-col items-center text-blue-600">
@@ -65,6 +73,62 @@
         </a>
     </nav>
 
-    <script src="js/app.js"></script>
+    <!-- Modal de nueva publicación -->
+<div id="modal-publicacion"
+    class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+
+    <div class="bg-white rounded-xl shadow-xl p-6 w-full max-w-md">
+
+        <h2 class="text-xl font-bold text-gray-800 mb-4">
+            Nueva publicación
+        </h2>
+
+        <form id="form-publicacion">
+
+            <label class="block text-gray-700 mb-2">
+                Nombre
+            </label>
+
+            <input id="autor" type="text"
+                class="w-full border rounded-lg p-3 mb-4"
+                placeholder="Escribe tu nombre"
+                required>
+
+            <label class="block text-gray-700 mb-2">
+                Publicación
+            </label>
+
+            <textarea id="contenido"
+                class="w-full border rounded-lg p-3 mb-4"
+                rows="4"
+                placeholder="¿Qué estás pensando?"
+                required></textarea>
+
+            <div class="flex justify-end gap-3">
+
+                <button type="button" id="btn-cancelar"
+                    class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                    class="bg-blue-600 text-white px-4 py-2 rounded-lg">
+                    Publicar
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+</div>
+
+    <!-- Librería para IndexedDB -->
+<script src="https://cdn.jsdelivr.net/npm/idb@7/build/umd.js"></script>
+
+<!-- Base de datos local -->
+<script src="js/db.js"></script>
+
+<!-- Lógica de la aplicación -->
+<script src="js/app.js"></script>
 </body>
 </html>

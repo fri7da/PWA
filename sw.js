@@ -1,12 +1,13 @@
-
-// sw.js - DevConnect con estrategia Cache First
-const CACHE_NAME = 'devconnect-shell-v5';
+// sw.js - DevConnect - Práctica 11
+const CACHE_NAME = 'devconnect-shell-v7';
 
 const STATIC_ASSETS = [
     '/',
     '/index.html',
     '/css/style.css',
     '/js/app.js',
+    '/js/firebase-config.js',
+    '/js/db.js',
     '/manifest.json',
     '/images/naranjas.png',
     '/images/gato192.png'
@@ -46,21 +47,36 @@ self.addEventListener('activate', event => {
 
 // FASE 3: Fetch - Estrategia Cache First
 self.addEventListener('fetch', event => {
+
     if (event.request.method !== 'GET') return;
 
+    const url = new URL(event.request.url);
+
+    // No interferir con las solicitudes a Firebase
+    if (
+        url.hostname.endsWith('googleapis.com') ||
+        url.hostname.endsWith('firebaseio.com') ||
+        url.hostname.endsWith('firebaseapp.com')
+    ) {
+        return;
+    }
+
     event.respondWith(
-        caches.match(event.request)
+        caches.open(CACHE_NAME)
+            .then(cache => cache.match(event.request))
             .then(responseInCache => {
+
                 if (responseInCache) {
                     console.log(
                         'SW: Sirviendo desde Caché ->',
                         event.request.url
                     );
+
                     return responseInCache;
                 }
 
                 console.log(
-                    'SW: No está en caché. Buscando en Red ->',
+                    'SW: Buscando en Red ->',
                     event.request.url
                 );
 
