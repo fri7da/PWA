@@ -6,7 +6,7 @@ importScripts('https://cdn.jsdelivr.net/npm/idb@7/build/umd.js');
 // 1. CONFIGURACIÓN DE CACHÉ
 // ==========================================
 
-const CACHE_NAME = 'devconnect-shell-v8';
+const CACHE_NAME = 'devconnect-shell-v10';
 
 const STATIC_ASSETS = [
     '/',
@@ -116,7 +116,7 @@ async function sincronizarPostsConFirestore() {
 
     try {
 
-        const db = await idb.openDB('DevConnectDB', 2);
+        const db = await idb.openDB('DevConnectDB', 3);
 
         const postsPendientes = await db.getAll('sync-posts');
 
